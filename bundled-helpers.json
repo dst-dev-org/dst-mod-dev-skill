@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "canonical_package": "dst-wiki-skill",
+  "files": {
+    "scripts/resolve_paths.ps1": "0ee2c0a1300b34e3348b245dab7efd49039c6b9764f88e5b3721617713abcf87",
+    "scripts/resolve_paths.sh": "ad30a616c0b8f065ce4a99c38e3f00caf74db603fcdb5304afb6e17b3c658ec7",
+    "scripts/setup_raw.ps1": "4b26a3b93172e033ac18f7678a7a6385c57f55aed0cc42fbd42e9cad50a41fb1",
+    "scripts/setup_raw.sh": "913d4050706e5036a08eb75459936486d5980e7b8cbd3d20ccd0d700ea91140c",
+    "references/maintain/maintain-log.md": "0e919771b9b7f3b03df1b2941f5053faee025361ed6e1f02a502dee1d6efce69"
+  },
+  "sync": "dst-toolbox/scripts/tools/maintenance/sync_skill_helpers.py"
+}
