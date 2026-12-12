@@ -20,3 +20,9 @@ print("my_mod", TheWorld.ismastersim, TheWorld.ismastershard, TheNet:IsDedicated
 依次辨认主模拟、主分片与专服。洞穴也有自己的主模拟，切换分片后重新确认。加载期还没有世界时直接查日志。按需查 `K/wiki/cookbook/debugging-and-compatibility.md` 的执行端、对照组与验证边界，不把示例模组专用的事件当作通用命令。
 
 回归至少覆盖原触发条件和一个不应受影响的对照。按改动补远端第二人、重连、跨洞穴、旧档重载、移除后再次启用等相关场景。列明哪些已执行，哪些仍需测试。
+
+## 可选的本地专服回归
+
+已配置工具箱和专服时，可在可信模组根运行 `python "<T>/scripts/tools/verify/run_dst_server.py" --mod .` 做单 Master 冒烟。按需加 `--script` 验证服务端行为，或用 `--before` 与 `--after` 检查保存退出和读档。配置与用例见 `T/references/server-test.md`。
+
+同时核对退出码、JSON 的 `passed`、失败阶段和 `not_checked`。空服生成的角色不代表真实连接，客户端表现与多人同步仍要实测。没有工具箱或专服时沿用上面的日志与游戏内复现流程。
