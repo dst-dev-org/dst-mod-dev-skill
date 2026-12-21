@@ -1,6 +1,6 @@
 ---
 name: dst-mod-dev-skill
-description: 为《饥荒联机版》（DST）模组接入 AI 开发环境、生成或补全 AGENTS.md、查询和维护项目记忆。结合项目实现与 DST Wiki 设计方案（SDD）、开发和调试模组、审查兼容性及游戏更新影响。
+description: 为《饥荒联机版》（DST）模组接入 AI 开发环境、生成或补全 AGENTS.md、查询和维护项目记忆。结合项目实现与 DST Wiki 设计方案（SDD）、开发和调试模组、审查兼容性及游戏更新影响。支持跨模组联动、冲突避让、独立补丁与扩展开发。
 license: CC-BY-SA-4.0
 metadata:
   author: YingSP
@@ -19,7 +19,8 @@ metadata:
 | 查 DST 机制、Prefab、骨架或原版依据 | [共享知识查询](references/query.md) |
 | 先出方案、写规格、按方案开发、修改功能 | [设计与开发](references/develop.md) |
 | 排查报错、不同步、性能问题或设计复现步骤 | [调试](references/debug.md) |
-| 审查改动、多模组兼容、游戏更新后是否需适配 | [兼容性与版本适配](references/compatibility.md) |
+| 检查多模组兼容性、联动或避让冲突、开发独立补丁或扩展、复查第三方模组更新影响 | [第三方模组适配与扩展](references/mod-integration.md)，设计或实施时结合[开发流程](references/develop.md) |
+| 审查常规改动、检查与原版的兼容性、判断 DST 更新影响 | [兼容性与版本适配](references/compatibility.md) |
 
 查询、讨论、审查默认只读。只要方案就停在方案，明确要文档才按要求落盘。实施时按项目留档约定处理。普通开发仅写目标模组，不自动初始化或回写共享知识。游戏脚本只读，明确准备快照时才按[源码准备](references/prepare-source.md)处理。共享知识维护另走专门流程。
 
