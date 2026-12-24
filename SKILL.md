@@ -1,6 +1,6 @@
 ---
 name: dst-mod-dev-skill
-description: 为《饥荒联机版》（DST）模组接入 AI 开发环境、生成或补全 AGENTS.md、查询和维护项目记忆。结合项目实现与 DST Wiki 设计方案（SDD）、开发和调试模组、审查兼容性及游戏更新影响。支持跨模组联动、冲突避让、独立补丁与扩展开发。
+description: 为《饥荒联机版》（DST）模组接入 AI 开发环境、生成或补全 AGENTS.md、查询和维护项目记忆。结合项目实现与 DST Wiki 设计方案（SDD）、处理贴图与动画、检查资源引用、开发和调试模组、审查兼容性及游戏更新影响。支持跨模组联动、冲突避让、独立补丁与扩展开发。
 license: CC-BY-SA-4.0
 metadata:
   author: YingSP
@@ -18,6 +18,7 @@ metadata:
 | 了解项目、找已有实现、建立或整理项目 Wiki | [项目记忆](references/mod-wiki.md) |
 | 查 DST 机制、Prefab、骨架或原版依据 | [共享知识查询](references/query.md) |
 | 先出方案、写规格、按方案开发、修改功能 | [设计与开发](references/develop.md) |
+| 图标、图集、动画、换皮、装备挂点或美术引用检查 | [美术资源](references/art.md) |
 | 排查报错、不同步、性能问题或设计复现步骤 | [调试](references/debug.md) |
 | 检查多模组兼容性、联动或避让冲突、开发独立补丁或扩展、复查第三方模组更新影响 | [第三方模组适配与扩展](references/mod-integration.md)，设计或实施时结合[开发流程](references/develop.md) |
 | 审查常规改动、检查与原版的兼容性、判断 DST 更新影响 | [兼容性与版本适配](references/compatibility.md) |
