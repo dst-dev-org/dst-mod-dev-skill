@@ -24,6 +24,8 @@
 
 `K` 表示实际知识库根，根导航位于 `K/index/index.md`，旧库可用 `K/wiki/index.md`；所用路径为 `K/index/`、`K/wiki/`、`K/raw/current/scripts/`、`K/raw/current/BUILD.txt`、`K/output/`。缺索引先区分选错目录与不完整知识，不自动建共享库；明确只查已有源码可用定位脚本的 `-AllowUninitialized` 读取状态。源码缺失仍可读 Wiki 并报告证据缺口；用户指定历史快照时不切换当前版本。`S` 以宿主提供的当前加载 `SKILL.md` 的实际绝对路径所在目录为准，绑定当前 Skill 包；切换 Skill 时不沿用另一包的安装根。`T` 表示按需确认的可选工具箱根。这些是文档占位符，执行前替换为绝对路径，不当环境变量或 shell 宏。
 
+使用可选 CLI 时，优先用用户指定或已安装的可信 `dst-toolbox`，无需定位 T。将 `--json` 放在首位，先运行 `dst-toolbox --json capabilities`。记录 `cli_version`，核对单行 JSON、`report_version == 1`、退出码 0、`passed == true` 和 `data.actions` 中的目标动作。缺工具、缺动作或报告版本未知时按相应流程降级，不自动安装或写配置。
+
 只有定位仍不确定且有显式路径或待解析的配置时，才按平台尝试一次随包检查。已知 K 用显式参数，否则由脚本读取配置。Windows 版用 PowerShell，macOS／Linux 版用 Bash 和 Python 3 解析 JSON。缺少工具时直接读配置并人工检查。
 
 ```powershell
