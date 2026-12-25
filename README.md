@@ -30,7 +30,7 @@ macOS 和 Windows 可按[可选 CLI](references/paths.md#可选-cli)自动发现
 <!-- dist:exclude-start -->
 ## 维护
 
-- 使用[工程设计](docs/design.md)和[验收计划](PLAN.md)检查包内入口、链接、模板、示例脱敏与异地安装。只在隔离副本验证实际项目，不将项目标识或代码带入本包。
+- 使用[工程设计](docs/design.md)检查包内入口、链接、模板、示例脱敏与异地安装。只在隔离副本验证实际项目，不将项目标识或代码带入本包。
 - CLI 探测、路径与源码准备脚本、共享日志规则的权威源在 dst-wiki-skill。修改公共文件后用工具箱 `sync_skill_helpers.py` 同步并核对[哈希清单](bundled-helpers.json)。独立安装不跳转到另一包。
 
 <!-- dist:exclude-end -->
