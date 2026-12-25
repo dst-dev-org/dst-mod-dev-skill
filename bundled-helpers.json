@@ -2,6 +2,8 @@
   "format_version": 1,
   "canonical_package": "dst-wiki-skill",
   "files": {
+    "scripts/find_toolbox.ps1": "f48f496044f364fb1679c1087309de797e051d85f56644f6f829f5dc49ec10d5",
+    "scripts/find_toolbox.sh": "e93a7a336b3b8e2be088250b8de11ed6b765ce6d2361491e7cd042f28b6f8114",
     "scripts/resolve_paths.ps1": "0ee2c0a1300b34e3348b245dab7efd49039c6b9764f88e5b3721617713abcf87",
     "scripts/resolve_paths.sh": "ad30a616c0b8f065ce4a99c38e3f00caf74db603fcdb5304afb6e17b3c658ec7",
     "scripts/setup_raw.ps1": "4b26a3b93172e033ac18f7678a7a6385c57f55aed0cc42fbd42e9cad50a41fb1",

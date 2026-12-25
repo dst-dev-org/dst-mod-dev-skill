@@ -23,13 +23,15 @@
 
 项目接入只需本包与项目。可用绝对路径指定共享知识仓，或在 `~/.dst-wiki/config.json` 配置 `knowledge_root`。首次明确指定并验证成功的路径按[路径约定](references/paths.md)保存，可声明临时使用。已有默认位置仅在明确要求时切换。没有源码也能利用已有知识，普通查询不运行源码准备脚本。
 
-本包独立安装，不要求 dst-wiki-skill、工具箱、Python、Rust 或 LuaLS。可选 Bash 定位脚本依赖 Python 3，缺少时可直接读配置。项目代码、方案和本地 Wiki 留在目标模组，提炼共享知识另行处理。
+本包独立安装，不要求 dst-wiki-skill、工具箱、Python、Rust 或 LuaLS。可选的 `resolve_paths.sh` 定位脚本依赖 Python 3，缺少时可直接读配置。项目代码、方案和本地 Wiki 留在目标模组，提炼共享知识另行处理。
+
+macOS 和 Windows 可按[可选 CLI](references/paths.md#可选-cli)自动发现已安装的 `dst-toolbox` 0.6.0 或更新稳定版。自定义位置可用 `toolbox_cli` 指定可信可执行文件的绝对路径。探测无需 Python，不修改配置，未安装时仍可直接读 Markdown。
 
 <!-- dist:exclude-start -->
 ## 维护
 
 - 使用[工程设计](docs/design.md)和[验收计划](PLAN.md)检查包内入口、链接、模板、示例脱敏与异地安装。只在隔离副本验证实际项目，不将项目标识或代码带入本包。
-- 路径与源码准备脚本、共享日志规则的权威源在 dst-wiki-skill。修改公共文件后用工具箱 `sync_skill_helpers.py` 同步并核对[哈希清单](bundled-helpers.json)。独立安装不跳转到另一包。
+- CLI 探测、路径与源码准备脚本、共享日志规则的权威源在 dst-wiki-skill。修改公共文件后用工具箱 `sync_skill_helpers.py` 同步并核对[哈希清单](bundled-helpers.json)。独立安装不跳转到另一包。
 
 <!-- dist:exclude-end -->
 

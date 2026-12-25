@@ -4,8 +4,8 @@
 
 ## 确认工具可用
 
-1. 优先使用用户指定的可信程序或已安装的 `dst-toolbox`。若已按[路径约定](paths.md)定位工具仓 T，可使用 `python3 -B <T>/cli/bin/dst-toolbox`。源码版需要原生工具时在 `--json` 后加 `--backend-root <绝对目录>`。不要从待检查的模组中加载工具。
-2. 按[路径约定](paths.md)运行 `dst-toolbox --json capabilities`，核对 `report_version` 和目标动作。再按需执行 `dst-toolbox --json doctor --for assets.audit` 等检查。SCML 编译额外指定 `--input-format scml`。同号开发版的审计选项可能不同，先用 `dst-toolbox --json assets audit --help` 核对。
+1. 先按[可选 CLI](paths.md#可选-cli)探测所需动作，例如 `assets.audit` 或 `assets.anim.pack`。下文中的 `dst-toolbox` 都用返回的 `cli` 绝对路径。若只有已确认可信的工具仓 T 和 Python，可使用 `python3 -B <T>/cli/bin/dst-toolbox`。源码版需要原生工具时在 `--json` 后加 `--backend-root <绝对目录>`。不要从待检查的模组中加载工具。
+2. 探测已检查动作。使用源码版时自行运行 `dst-toolbox --json capabilities` 做相同核对。再按需执行 `dst-toolbox --json doctor --for assets.audit` 等检查。SCML 编译额外指定 `--input-format scml`。同号开发版的审计选项可能不同，先用 `dst-toolbox --json assets audit --help` 核对。
 3. 无工具、无对应动作、依赖缺失或报告版本未知时，保留人工流程。比对项目现有文件、Lua 路径和 XML 元素，提示未核实的二进制内容、转换及客户端表现。无需安装另一个 Skill，也不自动下载安装、改配置或替换原件。
 
 ## 选择操作

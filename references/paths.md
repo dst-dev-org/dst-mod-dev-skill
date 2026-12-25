@@ -24,7 +24,23 @@
 
 `K` 表示实际知识库根，根导航位于 `K/index/index.md`，旧库可用 `K/wiki/index.md`；所用路径为 `K/index/`、`K/wiki/`、`K/raw/current/scripts/`、`K/raw/current/BUILD.txt`、`K/output/`。缺索引先区分选错目录与不完整知识，不自动建共享库；明确只查已有源码可用定位脚本的 `-AllowUninitialized` 读取状态。源码缺失仍可读 Wiki 并报告证据缺口；用户指定历史快照时不切换当前版本。`S` 以宿主提供的当前加载 `SKILL.md` 的实际绝对路径所在目录为准，绑定当前 Skill 包；切换 Skill 时不沿用另一包的安装根。`T` 表示按需确认的可选工具箱根。这些是文档占位符，执行前替换为绝对路径，不当环境变量或 shell 宏。
 
-使用可选 CLI 时，优先用用户指定或已安装的可信 `dst-toolbox`，无需定位 T。将 `--json` 放在首位，先运行 `dst-toolbox --json capabilities`。记录 `cli_version`，核对单行 JSON、`report_version == 1`、退出码 0、`passed == true` 和 `data.actions` 中的目标动作。缺工具、缺动作或报告版本未知时按相应流程降级，不自动安装或写配置。
+## 可选 CLI
+
+查询或处理资源时，可用当前 Skill 的 S 探测已安装的工具箱。按平台选一条，将 `wiki.read` 换成目标动作。同一动作与路径未变化时复用结果。
+
+```bash
+bash "<S>/scripts/find_toolbox.sh" --action wiki.read
+```
+
+```powershell
+& "<S>/scripts/find_toolbox.ps1" -Action wiki.read
+```
+
+优先使用用户明确指定的可信程序（追加 `--cli "<可执行文件绝对路径>"` 或 `-Cli "<可执行文件绝对路径>"`），其次读取 `~/.dst-wiki/config.json` 的可选字段 `toolbox_cli`。两者都未提供时，macOS 查 `$HOME/.local/share/dst-toolbox/current/dst-toolbox`，Windows 查 `%LOCALAPPDATA%\dst-toolbox\current\dst-toolbox.exe`。指定路径或配置无效时不另找程序。不要从模组目录、PATH 或邻仓挑选可执行文件。`toolbox_root` 仍只指工程源码仓 T。
+
+脚本只调用 `--json capabilities`，要求退出 0、单行 JSON、`passed=true`、`code=ok`、`report_version=1`、`cli_version` 至少为稳定版 `0.6.0` 且 `data.actions` 包含目标动作。探测成功时，用返回的 `cli` 绝对路径替换示例中的 `dst-toolbox`，路径独立传参（PowerShell 用 `&`），保留首个参数 `--json`。探测退出 2 时按 `code` 提示降级（`fallback=manual`）。无法执行脚本时也继续原有流程，不下载、不写配置。
+
+## 知识路径检查
 
 只有定位仍不确定且有显式路径或待解析的配置时，才按平台尝试一次随包检查。已知 K 用显式参数，否则由脚本读取配置。Windows 版用 PowerShell，macOS／Linux 版用 Bash 和 Python 3 解析 JSON。缺少工具时直接读配置并人工检查。
 
