@@ -21,4 +21,4 @@
 
 - 随包 helper 与日志规则的权威源在 `dst-wiki-skill`；不要在本仓单独改，改动后用工具箱
   `sync_skill_helpers.py` 同步并更新 `bundled-helpers.json` 哈希清单。
-- 提交前先看[验收计划](PLAN.md)，说明改动影响的开发场景与实际验证范围。
+- 提交前先看[工程设计](docs/design.md)，说明改动影响的开发场景与实际验证范围。
